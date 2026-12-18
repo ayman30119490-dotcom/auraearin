@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraEarin | Rewards & Offerwall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ====== اللوحة الملكية الافتراضية ====== */
+    :root {
+      --bg-main: #060913;
+      --bg-card: rgba(13, 20, 40, 0.52);
+      --bg-card-2: rgba(20, 30, 58, 0.68);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(59, 130, 246, 0.45);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.55);
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.45);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --teal-bg: rgba(14, 116, 144, 0.22);
+      --teal-border: rgba(56, 189, 248, 0.35);
+      --teal-text: #bae6fd;
+      --text-light: #e2e8f0;
+      --muted: #94a3b8;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: transparent;
+      color: var(--text-light);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hidden { display: none !important; }
+
+
+    /* ====== خلفية أنمي ون بيس متحركة (Ken Burns) ====== */
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .animated-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.72;
+      filter: saturate(1.22) contrast(1.08) brightness(0.95);
+      transform-origin: center center;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    .animated-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(14, 23, 48, 0.22) 0%, rgba(6, 9, 19, 0.52) 75%),
+        linear-gradient(180deg, rgba(6, 9, 19, 0.18) 0%, rgba(6, 9, 19, 0.55) 100%);
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.09) translate3d(-1.5%, -1.5%, 0); }
+      100% { transform: scale(1.14) translate3d(1.5%, -2.5%, 0); }
+    }
+    .op-avatar-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .logo-emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+
+    /* ====== شبكة الشركاء (Offerwall Partners Grid) ====== */
+    .partners-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 0 6px; gap: 8px;
+    }
+    .partners-badge {
+      font-size: 11px; font-weight: 700; color: #fcd34d;
+      background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.35);
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .partners-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .partner-card {
+      position: relative;
+      background: rgba(13, 20, 40, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      cursor: pointer; transition: all 0.22s ease;
+      text-align: center;
+    }
+    .partner-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    .partner-rate {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 10.5px; font-weight: 800; color: #fcd34d;
+      background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.35);
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .partner-logo-wrap {
+      width: 64px; height: 64px; border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.5), 0 0 16px rgba(59,130,246,0.28);
+      background: #080c1a;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .partner-logo-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .partner-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .partner-sub { font-size: 11px; color: var(--muted); }
+
+    /* ====== حاوية الأيقونة اللامعة ====== */
+    .glow-icon {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 0 0px var(--primary-glow);
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .glow-icon:hover {
+      transform: translateY(-3px) scale(1.04);
+      border-color: var(--primary);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.6),
+        0 0 22px var(--primary-glow),
+        inset 0 0 12px rgba(59, 130, 246, 0.25);
+    }
+
+    .glow-icon::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 80%
+      );
+      transform: skewX(-25deg);
+      animation: shineSweep 4.5s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -75%; }
+      20% { left: 125%; }
+      100% { left: 125%; }
+    }
+
+    .glow-icon svg,
+    .glow-icon img {
+      width: 34px;
+      height: 34px;
+      z-index: 2;
+      filter: drop-shadow(0 0 6px var(--primary-glow)) brightness(1.15);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .glow-icon.gold { border-color: rgba(245, 158, 11, 0.3); }
+    .glow-icon.sm { width: 48px; height: 48px; border-radius: 14px; }
+    .glow-icon.sm svg { width: 24px; height: 24px; }
+
+    /* ====== زر رئيسي لامع ====== */
+    .glow-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.3px;
+      box-shadow:
+        0 6px 20px rgba(37, 99, 235, 0.45),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .glow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 28px rgba(37, 99, 235, 0.65),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .glow-btn:active { transform: scale(0.98); }
+    .glow-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .glow-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 3.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes btnShine {
+      0% { left: -100%; }
+      35% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2); color: var(--text-light);
+      border: 1px solid var(--border); box-shadow: none;
+    }
+    .btn-secondary::after { display: none; }
+    .btn-green { background: var(--green); color: #052e16; box-shadow: none; }
+    .btn-green::after { display: none; }
+    .btn-red { background: var(--red-soft); color: #fecdd3; border: 1px solid rgba(244,63,94,0.35); box-shadow: none; }
+    .btn-red::after { display: none; }
+    .btn-sm { padding: 8px 14px; font-size: 12px; margin-top: 0; width: auto; border-radius: 11px; }
+
+    /* ====== شريط علوي حي (Live Feed) ====== */
+    .live-feed-bar {
+      background: rgba(13, 20, 40, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .live-feed-header {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #60a5fa; margin-bottom: 6px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .live-feed-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .live-chip {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 6px 8px; font-size: 10.5px; overflow: hidden;
+    }
+    .live-chip-user { font-weight: 700; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .live-chip-pts { color: var(--gold); font-weight: 800; font-size: 11px; }
+    .live-chip-src { color: var(--muted); font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Entry Showcase with Subtle Anime Aura */
+    .entry-showcase {
+      position: relative;
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.24), transparent 65%),
+        linear-gradient(155deg, rgba(13, 20, 40, 0.94), rgba(6, 9, 19, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* One Piece Avatar Picker (Auth / Sign-in) */
+    .avatar-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .op-avatar-btn {
+      position: relative;
+      background: var(--bg-card-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+    .op-avatar-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .op-avatar-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+    .op-avatar-name {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .op-avatar-btn.selected .op-avatar-name { color: #fcd34d; }
+
+    /* Welcome Splash Overlay (Anime impression like video) */
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(circle at 50% 32%, rgba(59, 130, 246, 0.32), transparent 55%),
+        radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.18), transparent 60%),
+        #060913;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      animation: splashFadeOut 0.45s ease 1.85s forwards;
+    }
+    @keyframes splashFadeOut {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .splash-ring {
+      width: 112px; height: 112px; border-radius: 32px;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 36px var(--primary-glow), 0 0 60px rgba(245, 158, 11, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      animation: splashPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(13, 20, 40, 0.85);
+    }
+    @keyframes splashPop {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(13, 20, 40, 0.85); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 11px 14px;
+      margin-bottom: 14px; position: sticky; top: 10px; z-index: 40;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    .logo {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #60a5fa;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .logo span { color: #fff; }
+    .logo-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 10px var(--gold); flex-shrink: 0;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .balance-pill {
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .balance-pill .pts-val { color: var(--gold); }
+    .balance-pill .usd-val { color: var(--green); font-size: 12px; font-weight: 600; }
+
+    .bell-btn {
+      position: relative; width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-card-2); color: var(--text-light);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .bell-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; border: 2px solid #0d1428;
+    }
+
+    .notif-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(13, 20, 40, 0.92));
+      border: 1px solid var(--border-accent); border-radius: 16px; padding: 13px 14px;
+      margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .notif-banner-text h4 { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .notif-banner-text p { font-size: 11.5px; color: var(--teal-text); }
+
+    .card {
+      background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
+    input, select {
+      width: 100%; background: var(--bg-card-2); border: 1px solid var(--border);
+      color: var(--text-light); padding: 13px 14px; border-radius: 13px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    select option { background: #0d1428; color: #fff; }
+
+    .quick-amounts { display: flex; gap: 8px; margin-top: 8px; }
+    .qa-btn {
+      flex: 1; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .qa-btn.gold { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.38); color: #fcd34d; }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-card-2); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border);
+    }
+    .tab-btn { padding: 10px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(59,130,246,0.18), rgba(13,20,40,0.92) 60%, rgba(245,158,11,0.1));
+      border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 22px; padding: 20px; margin-bottom: 16px;
+    }
+    .hero-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; }
+    .hero-balance { font-size: 34px; font-weight: 800; color: #fff; margin: 4px 0; display: flex; align-items: baseline; gap: 8px; }
+    .hero-balance span { font-size: 15px; color: var(--gold); font-weight: 800; }
+    .hero-usd { font-size: 14px; color: var(--green); font-weight: 700; }
+    .hero-meta { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+
+    .gift-card {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(13,20,40,0.92));
+      border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 18px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .gift-left { display: flex; align-items: center; gap: 12px; }
+    .gift-info h3 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+    .gift-info p { font-size: 12px; color: var(--muted); }
+    .reward-pill {
+      display: inline-block; background: rgba(245,158,11,0.18); color: #fcd34d;
+      border: 1px solid rgba(245,158,11,0.35); font-size: 11px; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 4px;
+    }
+
+    .empty-box {
+      text-align: center; padding: 20px 14px; border: 1px dashed var(--border);
+      border-radius: 14px; color: var(--muted); font-size: 13px; margin-top: 12px;
+    }
+
+    .pw-header { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .pw-header h3 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .pw-header p { font-size: 13px; color: var(--muted); }
+
+    .add-wallet-btn {
+      width: 100%; padding: 20px 16px; border-radius: 15px; border: 1.5px dashed rgba(59, 130, 246, 0.5);
+      background: rgba(59, 130, 246, 0.05); color: #93c5fd; font-size: 15px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px;
+    }
+    .saved-wallet-item {
+      background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sw-method { font-size: 13px; font-weight: 700; color: #fff; }
+    .sw-addr { font-size: 12.5px; color: var(--muted); word-break: break-all; margin-top: 2px; }
+    .sw-remove {
+      background: transparent; border: 1px solid rgba(244,63,94,0.35); color: #fecdd3;
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .pw-notice {
+      margin-top: 14px; background: var(--teal-bg); border: 1px solid var(--teal-border);
+      color: var(--teal-text); padding: 12px 14px; border-radius: 12px; font-size: 13px;
+    }
+
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; margin-top: 12px;
+    }
+    .setting-row h4 { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .setting-row p { font-size: 11.5px; color: var(--muted); }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background-color: #1e293b;
+      border: 1px solid var(--border); border-radius: 999px; transition: 0.25s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+      background-color: #cbd5e1; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
+
+    .profile-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar-box {
+      width: 50px; height: 50px; border-radius: 16px;
+      background: var(--bg-card-2); border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+
+    .list-item { background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 13px; padding: 13px; margin-bottom: 9px; font-size: 13px; }
+    .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status.pending { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .status.approved { background: var(--green-soft); color: var(--green); }
+    .status.rejected { background: var(--red-soft); color: #fecdd3; }
+    .autofill-hint { font-size: 11.5px; color: var(--teal-text); margin-top: 5px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(10, 15, 31, 0.96); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 9px 6px calc(9px + env(safe-area-inset-bottom)); z-index: 40;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 11.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 12px; border-radius: 12px;
+    }
+    .nav-btn.active { color: #60a5fa; background: rgba(59, 130, 246, 0.12); }
+    .nav-btn svg { width: 20px; height: 20px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 6, 15, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px;
+    }
+    .modal {
+      width: 100%; max-width: 480px; background: #0d1428; border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; max-height: 82vh; overflow-y: auto; animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-header h3 { font-size: 17px; font-weight: 800; }
+    .close-btn { background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text-light); width: 32px; height: 32px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+
+    .notif-item { background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px; margin-bottom: 8px; }
+    .notif-item.unread { border-color: var(--border-accent); background: rgba(59, 130, 246, 0.08); }
+    .notif-title { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .notif-body { font-size: 12.5px; color: var(--muted); }
+    .notif-time { font-size: 10.5px; color: #64748b; margin-top: 5px; }
+
+    #toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #0d1428; border: 1px solid var(--primary); color: #fff;
+      padding: 11px 18px; border-radius: 13px; font-size: 13px; font-weight: 700;
+      z-index: 999; display: none; max-width: 90vw; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div class="animated-bg"><img src="assets/bg-onepiece.jpg" alt="One Piece Background" /></div>
+
+
+<!-- Anime Welcome Splash (Impression from video) -->
+<div class="welcome-splash" id="welcomeSplash">
+  <div class="splash-ring" style="padding:0; overflow:hidden;">
+    <img src="assets/logo-onepiece.jpg" alt="One Piece" class="logo-emblem-img" />
+  </div>
+  <div class="logo" style="justify-content:center; font-size:30px;">
+    <span class="logo-dot"></span>Aura<span>Earin</span>
+  </div>
+  <p style="color:#93c5fd; font-size:12.5px; margin-top:6px; letter-spacing:0.6px; text-transform:uppercase;">
+    Grand Line Rewards • Anime Edition
+  </p>
+</div>
+
+<div class="container">
+  <!-- Auth Screen -->
+  <div id="authScreen">
+    <div class="entry-showcase" style="margin-top: 10px;">
+      <div class="glow-icon" style="width:86px; height:86px; margin:0 auto 12px; border-radius:22px; padding:0;">
+        <img src="assets/logo-onepiece.jpg" alt="One Piece Emblem" style="width:100%; height:100%; object-fit:cover; filter:none; border-radius:21px;" />
+      </div>
+      <div class="logo" style="justify-content:center; font-size:31px;">
+        <span class="logo-dot"></span>Aura<span>Earin</span>
+      </div>
+      <p style="color:var(--muted); font-size:13px; margin-top:5px;">
+        1,000 pts = $1.00 USDT • Choose your One Piece crew avatar
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuth('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuth('register')">Create Account</button>
+      </div>
+
+      <label>Email Address</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" />
+
+      <label>Password (min. 6 characters)</label>
+      <input type="password" id="authPassword" placeholder="••••••" />
+
+      <label>Choose One Piece Avatar</label>
+      <div class="avatar-picker-grid" id="onePieceAvatarGrid"></div>
+
+      <button class="glow-btn" id="authSubmitBtn" onclick="handleAuth()">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appScreen" class="hidden">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="logo"><span class="logo-dot"></span>Aura<span>Earin</span></div>
+      <div class="topbar-right">
+        <div class="balance-pill">
+          <span class="pts-val" id="topPoints">0</span> pts
+          <span class="usd-val">($<span id="topUsd">0.00</span>)</span>
+        </div>
+        <button class="bell-btn" onclick="openNotifications()" aria-label="Notifications">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="bell-badge hidden" id="notifBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Feed (Last 3 Earners) -->
+    <div class="live-feed-bar">
+      <div class="live-feed-header">
+        <span class="live-dot"></span>
+        <span>Live Feed • Recent Winners</span>
+      </div>
+      <div class="live-feed-list" id="liveFeedList">
+        <div class="live-chip">
+          <div class="live-chip-user">Loading...</div>
+          <div class="live-chip-pts">-- pts</div>
+          <div class="live-chip-src">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First-entry Push Notification Opt-in Banner -->
+    <div id="notifOptInBanner" class="notif-banner hidden">
+      <div class="notif-banner-text">
+        <h4>Enable Offer Alerts</h4>
+        <p>Get notified immediately when an offer completes on any network.</p>
+      </div>
+      <button class="glow-btn btn-sm" onclick="enableBrowserNotifications()">Enable</button>
+    </div>
+
+    <!-- EARN TAB -->
+    <section id="secOffers">
+      <div class="hero-card">
+        <div class="hero-label">Available Balance</div>
+        <div class="hero-balance"><div id="statPoints">0</div> <span>PTS</span></div>
+        <div class="hero-usd">≈ $<span id="statUsd">0.00</span> USDT</div>
+        <div class="hero-meta">
+          <span>Rate: 1,000 pts = $1.00</span>
+          <span>Min. Redeem: 100 pts</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Welcome Reward</h2>
+        <p class="sub">Claim your one-time starter gift to begin your balance.</p>
+        <div id="offersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="partners-header">
+          <h2>Offerwall Partners</h2>
+          <span class="partners-badge">8 Networks • 70% Share</span>
+        </div>
+        <p class="sub">Complete offers on partner walls. Automatic credit requires server-side Postback (S2S) setup.</p>
+        <div class="partners-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- REDEEM TAB -->
+    <section id="secWithdraw" class="hidden">
+      <div class="card">
+        <h2>Redeem Balance</h2>
+        <p class="sub">Minimum payout is <strong>100 points ($0.10 USDT)</strong>.</p>
+
+        <label>Payout Method</label>
+        <select id="wdMethod" onchange="autoFillWallet()">
+          <option value="Binance Pay / ID">Binance Pay / ID</option>
+          <option value="Cwallet Pay">Cwallet Pay</option>
+          <option value="FaucetPay">FaucetPay</option>
+        </select>
+
+        <label>Wallet Address / Pay ID / Email</label>
+        <input type="text" id="wdAddress" placeholder="Enter your wallet address or ID" />
+        <div id="autofillHint" class="autofill-hint hidden"></div>
+
+        <label>Points to Redeem (min. 100)</label>
+        <input type="number" id="wdPoints" placeholder="100" min="100" step="10" oninput="calcWithdrawUsd()" />
+        <div class="quick-amounts">
+          <button type="button" class="qa-btn" onclick="setWithdrawAmount('min')">100 Min</button>
+          <button type="button" class="qa-btn gold" onclick="setWithdrawAmount('max')">Max</button>
+        </div>
+        <p style="font-size:13px; color:var(--green); font-weight:700; margin-top:8px;">
+          You will receive: <span id="wdUsdPreview">$0.00 USDT</span>
+        </p>
+
+        <button class="glow-btn" onclick="submitWithdraw()">Submit Withdrawal Request</button>
+      </div>
+
+      <div class="card">
+        <h2>Redemption History</h2>
+        <div id="myWithdrawals"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE TAB -->
+    <section id="secProfile" class="hidden">
+      <div class="card">
+        <div class="profile-row">
+          <div class="avatar-box" id="profileAvatarBox"></div>
+          <div>
+            <h2 style="margin-bottom:2px; font-size:17px;">My Account</h2>
+            <p style="font-size:13px; color:var(--muted); word-break:break-all;" id="userEmailDisplay"></p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4>Show my wins in Live Feed</h4>
+            <p>Allow your completed offers to appear in the top Live Feed ticker.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="liveFeedToggle" onchange="toggleLiveFeedPrivacy()" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4>Offer Completion Alerts</h4>
+            <p id="notifPermissionLabel">Check browser notification status</p>
+          </div>
+          <button class="glow-btn btn-secondary btn-sm" onclick="enableBrowserNotifications()">Enable</button>
+        </div>
+
+        <button class="glow-btn btn-secondary" style="margin-top:12px;" onclick="logout()">Sign Out</button>
+      </div>
+
+      <!-- Payout Wallets -->
+      <div class="card">
+        <div class="pw-header">
+          <div class="glow-icon sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Payout wallets</h3>
+            <p>Optional. Saved here, they fill themselves in when you redeem.</p>
+          </div>
+        </div>
+
+        <div id="savedWalletsList"></div>
+
+        <button class="add-wallet-btn" onclick="openWalletModal()">
+          <span style="font-size:19px;">+</span> Add a wallet
+        </button>
+
+        <div id="pwNotice" class="pw-notice hidden"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="secAdmin" class="hidden">
+      <div class="card">
+        <h2>Admin Dashboard</h2>
+        <p class="sub">Review withdrawal requests, simulate offerwall postbacks, and manage users.</p>
+      </div>
+
+      <div class="card">
+        <h2>Simulate Offerwall Postback</h2>
+        <p class="sub">Credits user, sends alert, and publishes to Live Feed (if user allows it).</p>
+        <label>Target User UID</label>
+        <input type="text" id="postbackUid" placeholder="Paste user UID" />
+        <label>Offerwall / Company Name</label>
+        <input type="text" id="postbackCompany" placeholder="e.g. CPX Research / BitLabs" />
+        <label>Points Credited</label>
+        <input type="number" id="postbackPts" placeholder="250" />
+        <button class="glow-btn" onclick="simulatePostback()">Send Offer Completion Alert</button>
+      </div>
+
+      <div class="card">
+        <h2>Withdrawal Requests</h2>
+        <div id="adminWithdrawals"></div>
+      </div>
+
+      <div class="card">
+        <h2>Update User Points</h2>
+        <label>User UID</label>
+        <input type="text" id="adminTargetUid" placeholder="Paste user UID from the list below" />
+        <label>Points to Add (use negative to deduct)</label>
+        <input type="number" id="adminAddPts" placeholder="e.g. 100 or -50" />
+        <button class="glow-btn" onclick="adminUpdatePoints()">Update Points</button>
+      </div>
+
+      <div class="card">
+        <h2>Registered Users</h2>
+        <div id="adminUsersList"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Add Wallet Modal -->
+<div id="walletModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeWalletModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add a payout wallet</h3>
+      <button class="close-btn" onclick="closeWalletModal()">✕</button>
+    </div>
+    <label>Select Method</label>
+    <select id="newWalletMethod">
+      <option value="Binance Pay / ID">Binance Pay / ID</option>
+      <option value="Cwallet Pay">Cwallet Pay</option>
+      <option value="FaucetPay">FaucetPay</option>
+    </select>
+    <label>Wallet Address / Pay ID / Email</label>
+    <input type="text" id="newWalletAddress" placeholder="Enter address or ID to save" />
+    <button class="glow-btn" onclick="savePayoutWallet()">Save Wallet</button>
+  </div>
+</div>
+
+<!-- Notifications Modal -->
+<div id="notifModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotifications()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Notifications</h3>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="glow-btn btn-secondary btn-sm" onclick="markAllNotifsRead()">Mark all read</button>
+        <button class="close-btn" onclick="closeNotifications()">✕</button>
+      </div>
+    </div>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav hidden" id="bottomNav">
+  <button class="nav-btn active" onclick="showTab('offers', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>
+      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+    </svg>
+    <span>Earn</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('withdraw', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+    </svg>
+    <span>Redeem</span>
+  </button>
+  <button class="nav-btn" onclick="showTab('profile', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span>Profile</span>
+  </button>
+  <button class="nav-btn hidden" id="adminNavBtn" onclick="showTab('admin', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    <span>Admin</span>
+  </button>
+</nav>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+    collection, query, where, getDocs, increment, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCgt3xTnLxW9HSrytTs2-tAcpYbkX1KJQo",
+    authDomain: "cashtop-18629.firebaseapp.com",
+    projectId: "cashtop-18629",
+    storageBucket: "cashtop-18629.firebasestorage.app",
+    messagingSenderId: "494691750930",
+    appId: "1:494691750930:web:506c9066281376ceb434cb",
+    measurementId: "G-Z3WSDLVLFZ"
+  };
+
+  const ADMIN_EMAIL = "ayman30119490@gmail.com";
+  const POINTS_PER_DOLLAR = 1000;
+  const MIN_WITHDRAW_POINTS = 100;
+
+  const ONE_PIECE_AVATARS = [
+    { id: "luffy", name: "Luffy", img: "assets/avatar-luffy.jpg" },
+    { id: "zoro", name: "Zoro", img: "assets/avatar-zoro.jpg" },
+    { id: "nami", name: "Nami", img: "assets/avatar-nami.jpg" },
+    { id: "sanji", name: "Sanji", img: "assets/avatar-sanji.jpg" },
+    { id: "robin", name: "Robin", img: "assets/avatar-robin.jpg" },
+    { id: "chopper", name: "Chopper", img: "assets/avatar-chopper.jpg" }
+  ];
+
+  function renderAvatarSVG(id, size = 34) {
+    const a = ONE_PIECE_AVATARS.find(x => x.id === id) || ONE_PIECE_AVATARS[0];
+    return `<img src="${a.img}" alt="${a.name}" class="op-avatar-img" style="width:${size}px; height:${size}px;" />`;
+  }
+
+  let selectedAvatarId = localStorage.getItem("aura_op_avatar") || "luffy";
+
+  function initAvatarPicker() {
+    const grid = document.getElementById("onePieceAvatarGrid");
+    if (!grid) return;
+    grid.innerHTML = ONE_PIECE_AVATARS.map(a => `
+      <button type="button" class="op-avatar-btn ${a.id === selectedAvatarId ? 'selected' : ''}"
+        onclick="selectOnePieceAvatar('${a.id}')">
+        ${renderAvatarSVG(a.id, 30)}
+        <span class="op-avatar-name">${a.name}</span>
+      </button>
+    `).join("");
+  }
+
+  window.selectOnePieceAvatar = (id) => {
+    selectedAvatarId = id;
+    localStorage.setItem("aura_op_avatar", id);
+    initAvatarPicker();
+  };
+  initAvatarPicker();
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let authMode = "login";
+  let currentUser = null;
+  let currentUserData = null;
+  let userNotifications = [];
+
+  const offers = [
+    { id: "offer_welcome", title: "Welcome Gift", desc: "One-time bonus for joining AuraEarin", points: 10 }
+  ];
+
+  window.toast = (msg) => {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.style.display = "none", 3200);
+  };
+
+  function maskEmail(email) {
+    if (!email) return "User";
+    const [name] = email.split("@");
+    return name.length > 3 ? name.slice(0, 3) + "***" : name + "**";
+  }
+
+  async function loadLiveFeed() {
+    const box = document.getElementById("liveFeedList");
+    try {
+      const snap = await getDocs(collection(db, "live_feed"));
+      const items = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 3);
+      if (!items.length) {
+        box.innerHTML = `<div class="live-chip" style="grid-column: span 3; text-align:center; color:var(--muted);">No public wins yet — complete an offer to appear first!</div>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="live-chip">
+          <div class="live-chip-user">${it.user || "User"}</div>
+          <div class="live-chip-pts">+${it.points || 0} pts</div>
+          <div class="live-chip-src">${it.source || "Offer"}</div>
+        </div>
+      `).join("");
+    } catch (_) {
+      box.innerHTML = `<div class="live-chip" style="grid-column: span 3; text-align:center; color:var(--muted);">Live Feed ready</div>`;
+    }
+  }
+
+  async function publishToLiveFeed(email, points, source) {
+    try {
+      await addDoc(collection(db, "live_feed"), { user: maskEmail(email), points, source, createdAtMs: Date.now(), createdAt: serverTimestamp() });
+    } catch (_) {}
+  }
+
+  function updateNotifUI() {
+    const label = document.getElementById("notifPermissionLabel");
+    const banner = document.getElementById("notifOptInBanner");
+    if (!("Notification" in window)) {
+      if (label) label.textContent = "In-app alerts active";
+      banner.classList.add("hidden");
+      return;
+    }
+    if (Notification.permission === "granted") {
+      if (label) label.textContent = "Enabled (OS + In-app alerts)";
+      banner.classList.add("hidden");
+    } else if (Notification.permission === "denied") {
+      if (label) label.textContent = "Blocked in browser settings";
+      banner.classList.add("hidden");
+    } else {
+      if (label) label.textContent = "Off — tap Enable for instant offer alerts";
+      if (currentUser) banner.classList.remove("hidden");
+    }
+  }
+
+  window.enableBrowserNotifications = async () => {
+    if (!("Notification" in window)) return toast("In-app notifications are active.");
+    const perm = await Notification.requestPermission();
+    updateNotifUI();
+    if (perm === "granted") {
+      toast("Offer alerts enabled!");
+      new Notification("AuraEarin Alerts Enabled", { body: "You will now receive alerts when an offer completes on any network." });
+    } else {
+      toast("Notification permission was not granted.");
+    }
+  };
+
+  window.toggleLiveFeedPrivacy = async () => {
+    const allowed = document.getElementById("liveFeedToggle").checked;
+    await updateDoc(doc(db, "users", currentUser.uid), { showInLiveFeed: allowed });
+    currentUserData.showInLiveFeed = allowed;
+    toast(allowed ? "Your wins will appear in Live Feed." : "Your wins are now hidden from Live Feed.");
+  };
+
+  window.switchAuth = (mode) => {
+    authMode = mode;
+    document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+    document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+    document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
+  };
+
+  window.handleAuth = async () => {
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("authPassword").value;
+    if (!email || !email.includes("@")) return toast("Please enter a valid email address.");
+    if (pass.length < 6) return toast("Password must be at least 6 characters.");
+
+    try {
+      if (authMode === "register") {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          email, points: 0, completedOffers: [], payoutWallets: {},
+          showInLiveFeed: true, avatarId: selectedAvatarId, createdAt: serverTimestamp()
+        });
+        await pushNotification(cred.user.uid, "Welcome to AuraEarin!", "Your account is ready. Claim your 10 pts Welcome Gift.");
+        toast("Account created successfully!");
+      } else {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        await updateDoc(doc(db, "users", cred.user.uid), { avatarId: selectedAvatarId }).catch(() => {});
+        toast("Welcome back!");
+      }
+    } catch (e) {
+      toast("Error: " + (e.message || "Check your credentials."));
+    }
+  };
+
+  window.logout = async () => { await signOut(auth); };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (!user) {
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("notifOptInBanner").classList.add("hidden");
+      return;
+    }
+
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("appScreen").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.remove("hidden");
+
+    const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL;
+    document.getElementById("adminNavBtn").classList.toggle("hidden", !isAdmin);
+
+    updateNotifUI();
+    await loadUserData();
+    await loadLiveFeed();
+    renderOffers();
+    renderPartnersGrid();
+    renderSavedWallets();
+    autoFillWallet();
+    await loadNotifications();
+    await loadMyWithdrawals();
+    if (isAdmin) await loadAdminData();
+  });
+
+  async function loadUserData() {
+    const ref = doc(db, "users", currentUser.uid);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      currentUserData = { email: currentUser.email, points: 0, completedOffers: [], payoutWallets: {}, showInLiveFeed: true, avatarId: selectedAvatarId };
+      await setDoc(ref, { ...currentUserData, createdAt: serverTimestamp() });
+    } else {
+      currentUserData = snap.data();
+      if (!currentUserData.payoutWallets) currentUserData.payoutWallets = {};
+      if (!currentUserData.completedOffers) currentUserData.completedOffers = [];
+      if (typeof currentUserData.showInLiveFeed !== "boolean") currentUserData.showInLiveFeed = true;
+    }
+
+    const pts = currentUserData.points || 0;
+    const usd = (pts / POINTS_PER_DOLLAR).toFixed(2);
+    document.getElementById("topPoints").textContent = pts;
+    document.getElementById("topUsd").textContent = usd;
+    document.getElementById("statPoints").textContent = pts;
+    document.getElementById("statUsd").textContent = usd;
+    document.getElementById("userEmailDisplay").textContent = currentUser.email;
+    document.getElementById("profileAvatarBox").innerHTML = renderAvatarSVG(currentUserData.avatarId || selectedAvatarId, 44);
+    document.getElementById("liveFeedToggle").checked = currentUserData.showInLiveFeed !== false;
+  }
+
+
+  const OFFERWALL_PARTNERS = [
+    { id: "gemiad", name: "GemiAd", logo: "assets/partners/gemiad.jpg", share: "70%", url: "https://gemiad.com/?user_id={UID}" },
+    { id: "clickwall", name: "ClickWall", logo: "assets/partners/clickwall.jpg", share: "70%", url: "https://clickwall.io/?user_id={UID}" },
+    { id: "upwall", name: "UpWall", logo: "assets/partners/upwall.jpg", share: "70%", url: "https://upwall.io/?user_id={UID}" },
+    { id: "ovnix", name: "Ovnix", logo: "assets/partners/ovnix.jpg", share: "70%", url: "https://ovnix.io/?user_id={UID}" },
+    { id: "tplayad", name: "Tplayad", logo: "assets/partners/tplayad.jpg", share: "70%", url: "https://tplayad.com/?user_id={UID}" },
+    { id: "flexwall", name: "FlexWall", logo: "assets/partners/flexwall.jpg", share: "70%", url: "https://flexwall.io/?user_id={UID}" },
+    { id: "adloot", name: "Adloot", logo: "assets/partners/adloot.jpg", share: "70%", url: "https://adloot.com/?user_id={UID}" },
+    { id: "kooads", name: "KooAds", logo: "assets/partners/kooads.jpg", share: "70%", url: "https://kooads.com/?user_id={UID}" }
+  ];
+
+  function renderPartnersGrid() {
+    const grid = document.getElementById("partnersGrid");
+    if (!grid) return;
+    grid.innerHTML = OFFERWALL_PARTNERS.map(p => `
+      <div class="partner-card" onclick="openPartnerWall('${p.id}')">
+        <span class="partner-rate">${p.share}</span>
+        <div class="partner-logo-wrap"><img src="${p.logo}" alt="${p.name}" class="partner-logo-img" /></div>
+        <div class="partner-name">${p.name}</div>
+        <div class="partner-sub">UID tracking ready</div>
+      </div>
+    `).join("");
+  }
+
+  window.openPartnerWall = (id) => {
+    const p = OFFERWALL_PARTNERS.find(x => x.id === id);
+    if (!p) return;
+    const uid = currentUser ? currentUser.uid : "guest";
+    const finalUrl = p.url.replace("{UID}", encodeURIComponent(uid));
+    toast(`Opening ${p.name} (UID attached). Replace URL in code with your real wall link.`);
+    window.open(finalUrl, "_blank", "noopener,noreferrer");
+  };
+
+  function renderOffers() {
+    const done = currentUserData.completedOffers || [];
+    const box = document.getElementById("offersList");
+    box.innerHTML = offers.map(o => {
+      const isDone = done.includes(o.id);
+      return `
+        <div class="gift-card">
+          <div class="gift-left">
+            <div class="glow-icon gold sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+            </div>
+            <div class="gift-info">
+              <span class="reward-pill">+${o.points} PTS</span>
+              <h3>${o.title}</h3>
+              <p>${o.desc}</p>
+            </div>
+          </div>
+          <button class="glow-btn btn-sm ${isDone ? 'btn-secondary' : ''}"
+            ${isDone ? 'disabled' : `onclick="completeOffer('${o.id}', '${o.title}', ${o.points})"`}>
+            ${isDone ? 'Claimed ✓' : 'Claim'}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.completeOffer = async (offerId, title, points) => {
+    try {
+      const ref = doc(db, "users", currentUser.uid);
+      const done = currentUserData.completedOffers || [];
+      if (done.includes(offerId)) return toast("You already claimed this gift.");
+      done.push(offerId);
+      await updateDoc(ref, { points: increment(points), completedOffers: done });
+      await pushNotification(currentUser.uid, `+${points} pts credited!`, `You completed "${title}" and earned ${points} points.`);
+      if (currentUserData.showInLiveFeed !== false) await publishToLiveFeed(currentUser.email, points, title);
+      toast(`+${points} points credited!`);
+      await loadUserData(); await loadLiveFeed(); renderOffers(); await loadNotifications();
+    } catch (e) { toast("Error claiming offer."); }
+  };
+
+  async function pushNotification(uid, title, body) {
+    await addDoc(collection(db, "notifications"), { uid, title, body, read: false, createdAt: serverTimestamp(), createdAtMs: Date.now() });
+    if (currentUser && uid === currentUser.uid && "Notification" in window && Notification.permission === "granted") {
+      try { new Notification(title, { body }); } catch (_) {}
+    }
+  }
+
+  async function loadNotifications() {
+    const q = query(collection(db, "notifications"), where("uid", "==", currentUser.uid));
+    const snap = await getDocs(q);
+    userNotifications = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    const unreadCount = userNotifications.filter(n => !n.read).length;
+    const badge = document.getElementById("notifBadge");
+    if (unreadCount > 0) { badge.textContent = unreadCount > 9 ? "9+" : unreadCount; badge.classList.remove("hidden"); }
+    else { badge.classList.add("hidden"); }
+    renderNotifications();
+  }
+
+  function renderNotifications() {
+    const box = document.getElementById("notifList");
+    if (!userNotifications.length) { box.innerHTML = `<div class="empty-box">No notifications yet.</div>`; return; }
+    box.innerHTML = userNotifications.map(n => `
+      <div class="notif-item ${n.read ? '' : 'unread'}">
+        <div class="notif-title">${n.title}</div>
+        <div class="notif-body">${n.body}</div>
+        <div class="notif-time">${n.createdAtMs ? new Date(n.createdAtMs).toLocaleString() : ""}</div>
+      </div>
+    `).join("");
+  }
+
+  window.openNotifications = async () => { document.getElementById("notifModal").classList.remove("hidden"); await loadNotifications(); };
+  window.closeNotifications = () => document.getElementById("notifModal").classList.add("hidden");
+  window.markAllNotifsRead = async () => {
+    const unread = userNotifications.filter(n => !n.read);
+    if (!unread.length) return;
+    await Promise.all(unread.map(n => updateDoc(doc(db, "notifications", n.id), { read: true })));
+    await loadNotifications(); toast("All notifications marked as read.");
+  };
+
+  function renderSavedWallets() {
+    const wallets = currentUserData.payoutWallets || {};
+    const box = document.getElementById("savedWalletsList");
+    box.innerHTML = Object.keys(wallets).map(method => `
+      <div class="saved-wallet-item">
+        <div><div class="sw-method">${method}</div><div class="sw-addr">${wallets[method]}</div></div>
+        <button class="sw-remove" onclick="removePayoutWallet('${method}')">Remove</button>
+      </div>
+    `).join("");
+  }
+
+  window.openWalletModal = () => { document.getElementById("newWalletAddress").value = ""; document.getElementById("walletModal").classList.remove("hidden"); };
+  window.closeWalletModal = () => document.getElementById("walletModal").classList.add("hidden");
+
+  window.savePayoutWallet = async () => {
+    const method = document.getElementById("newWalletMethod").value;
+    const address = document.getElementById("newWalletAddress").value.trim();
+    if (!address) return toast("Please enter a wallet address or ID.");
+    const wallets = { ...(currentUserData.payoutWallets || {}), [method]: address };
+    await updateDoc(doc(db, "users", currentUser.uid), { payoutWallets: wallets });
+    currentUserData.payoutWallets = wallets;
+    renderSavedWallets(); autoFillWallet(); closeWalletModal();
+    const notice = document.getElementById("pwNotice");
+    notice.textContent = `${method} saved. It will fill automatically when you redeem.`;
+    notice.classList.remove("hidden");
+    toast(`${method} wallet saved!`);
+  };
+
+  window.removePayoutWallet = async (method) => {
+    const wallets = { ...(currentUserData.payoutWallets || {}) };
+    delete wallets[method];
+    await updateDoc(doc(db, "users", currentUser.uid), { payoutWallets: wallets });
+    currentUserData.payoutWallets = wallets;
+    renderSavedWallets(); autoFillWallet();
+    const notice = document.getElementById("pwNotice");
+    notice.textContent = `${method} removed. You can still enter it at checkout.`;
+    notice.classList.remove("hidden");
+  };
+
+  window.autoFillWallet = () => {
+    const method = document.getElementById("wdMethod").value;
+    const saved = currentUserData?.payoutWallets?.[method];
+    const addrInput = document.getElementById("wdAddress");
+    const hint = document.getElementById("autofillHint");
+    if (saved) { addrInput.value = saved; hint.textContent = `Auto-filled from your saved ${method} wallet.`; hint.classList.remove("hidden"); }
+    else { addrInput.value = ""; hint.classList.add("hidden"); }
+  };
+
+  window.setWithdrawAmount = (type) => {
+    const input = document.getElementById("wdPoints");
+    input.value = type === "min" ? MIN_WITHDRAW_POINTS : Math.max(0, currentUserData?.points || 0);
+    calcWithdrawUsd();
+  };
+
+  window.calcWithdrawUsd = () => {
+    const pts = Number(document.getElementById("wdPoints").value) || 0;
+    document.getElementById("wdUsdPreview").textContent = "$" + (pts / POINTS_PER_DOLLAR).toFixed(2) + " USDT";
+  };
+
+  window.submitWithdraw = async () => {
+    const method = document.getElementById("wdMethod").value;
+    const address = document.getElementById("wdAddress").value.trim();
+    const points = Number(document.getElementById("wdPoints").value);
+    if (!address) return toast("Please enter your wallet address or ID.");
+    if (!points || points < MIN_WITHDRAW_POINTS) return toast("Minimum withdrawal is 100 points ($0.10 USDT).");
+    if (points > (currentUserData.points || 0)) return toast("Insufficient balance.");
+
+    await updateDoc(doc(db, "users", currentUser.uid), { points: increment(-points) });
+    const usd = Number((points / POINTS_PER_DOLLAR).toFixed(2));
+    await addDoc(collection(db, "withdrawals"), { uid: currentUser.uid, email: currentUser.email, method, address, points, usd, status: "pending", createdAt: serverTimestamp() });
+    await pushNotification(currentUser.uid, "Withdrawal Requested", `Your request for ${points} pts ($${usd} USDT) via ${method} is pending review.`);
+    document.getElementById("wdPoints").value = ""; calcWithdrawUsd();
+    toast("Withdrawal request submitted!");
+    await loadUserData(); await loadMyWithdrawals(); await loadNotifications();
+    if (currentUser.email.toLowerCase() === ADMIN_EMAIL) await loadAdminData();
+  };
+
+  async function loadMyWithdrawals() {
+    const q = query(collection(db, "withdrawals"), where("uid", "==", currentUser.uid));
+    const snap = await getDocs(q);
+    const box = document.getElementById("myWithdrawals");
+    if (snap.empty) { box.innerHTML = `<div class="empty-box">No withdrawal requests yet.</div>`; return; }
+    box.innerHTML = snap.docs.map(d => {
+      const w = d.data();
+      return `<div class="list-item"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong>${w.method}</strong><span class="status ${w.status}">${w.status}</span></div><div>${w.points} pts (<strong>$${w.usd} USDT</strong>)</div><div style="color:var(--muted);font-size:12px;word-break:break-all;margin-top:2px;">${w.address}</div></div>`;
+    }).join("");
+  }
+
+  window.showTab = (tab, btn) => {
+    document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (tab === "offers") document.getElementById("secOffers").classList.remove("hidden");
+    if (tab === "withdraw") { document.getElementById("secWithdraw").classList.remove("hidden"); autoFillWallet(); loadMyWithdrawals(); }
+    if (tab === "profile") { document.getElementById("secProfile").classList.remove("hidden"); renderSavedWallets(); updateNotifUI(); }
+    if (tab === "admin") { document.getElementById("secAdmin").classList.remove("hidden"); loadAdminData(); }
+  };
+
+  async function loadAdminData() {
+    const wSnap = await getDocs(collection(db, "withdrawals"));
+    const wBox = document.getElementById("adminWithdrawals");
+    wBox.innerHTML = wSnap.empty ? `<div class="empty-box">No withdrawal requests.</div>` : wSnap.docs.map(d => {
+      const w = d.data(); const id = d.id;
+      return `<div class="list-item"><div style="display:flex;justify-content:space-between;"><strong>${w.email}</strong><span class="status ${w.status}">${w.status}</span></div><div style="margin:4px 0;">${w.method}: <code style="color:#60a5fa;word-break:break-all;">${w.address}</code></div><div>Amount: <strong>${w.points} pts ($${w.usd} USDT)</strong></div>${w.status === "pending" ? `<div style="display:flex;gap:8px;margin-top:10px;"><button class="glow-btn btn-green btn-sm" onclick="adminSetWithdrawal('${id}','approved','${w.uid}',${w.points},'${w.method}')">Approve</button><button class="glow-btn btn-red btn-sm" onclick="adminSetWithdrawal('${id}','rejected','${w.uid}',${w.points},'${w.method}')">Reject & Refund</button></div>` : ''}</div>`;
+    }).join("");
+
+    const uSnap = await getDocs(collection(db, "users"));
+    const uBox = document.getElementById("adminUsersList");
+    uBox.innerHTML = uSnap.docs.map(d => {
+      const u = d.data();
+      return `<div class="list-item"><div style="display:flex;justify-content:space-between;"><strong>${u.email}</strong><span style="color:var(--gold);font-weight:800;">${u.points || 0} pts</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">UID: ${d.id}</div></div>`;
+    }).join("");
+  }
+
+  window.adminSetWithdrawal = async (docId, status, uid, points, method) => {
+    await updateDoc(doc(db, "withdrawals", docId), { status });
+    if (status === "rejected") {
+      await updateDoc(doc(db, "users", uid), { points: increment(points) });
+      await pushNotification(uid, "Withdrawal Rejected", `Your ${points} pts withdrawal via ${method} was rejected and refunded.`);
+    } else {
+      await pushNotification(uid, "Withdrawal Approved!", `Your ${points} pts payout via ${method} has been approved.`);
+    }
+    toast(status === "approved" ? "Withdrawal approved." : "Rejected & refunded.");
+    await loadAdminData(); await loadUserData(); await loadNotifications();
+  };
+
+  window.adminUpdatePoints = async () => {
+    const uid = document.getElementById("adminTargetUid").value.trim();
+    const pts = Number(document.getElementById("adminAddPts").value);
+    if (!uid || !pts) return toast("Enter both UID and points.");
+    await updateDoc(doc(db, "users", uid), { points: increment(pts) });
+    await pushNotification(uid, pts > 0 ? `+${pts} pts added` : `${pts} pts deducted`, `An administrator updated your balance by ${pts} points.`);
+    toast("User points updated!");
+    document.getElementById("adminAddPts").value = "";
+    await loadAdminData(); await loadUserData(); await loadNotifications();
+  };
+
+  window.simulatePostback = async () => {
+    const uid = document.getElementById("postbackUid").value.trim();
+    const company = document.getElementById("postbackCompany").value.trim() || "Offerwall Partner";
+    const pts = Number(document.getElementById("postbackPts").value);
+    if (!uid || !pts) return toast("Enter target UID and points.");
+    const targetSnap = await getDoc(doc(db, "users", uid));
+    const targetData = targetSnap.exists() ? targetSnap.data() : {};
+    await updateDoc(doc(db, "users", uid), { points: increment(pts) });
+    await pushNotification(uid, `Offer Completed • +${pts} pts`, `You completed an offer on ${company} and earned ${pts} points.`);
+    if (targetData.showInLiveFeed !== false && targetData.email) await publishToLiveFeed(targetData.email, pts, company);
+    toast("Postback sent & alert delivered!");
+    document.getElementById("postbackPts").value = "";
+    await loadAdminData(); await loadUserData(); await loadLiveFeed(); await loadNotifications();
+  };
+</script>
+</body>
+</html>
